@@ -1,20 +1,14 @@
 {
   "schemaVersion": 1,
-  "id": "creepermod",
+  "id": "creeperoptimizer",
   "version": "${version}",
-  "name": "CreeperMOD",
-  "description": "Lightweight client-side optimization controls and a helpful creeper assistant.",
+  "name": "Creeper Optimizer",
+  "description": "Lightweight client-side performance options for Minecraft.",
   "authors": ["smerk3r"],
-  "contact": {
-    "sources": "https://github.com/smerk3r/CreeperMod"
-  },
+  "contact": { "sources": "https://github.com/smerk3r/CreeperMod" },
   "license": "MIT",
   "environment": "client",
-  "entrypoints": {
-    "client": [
-      "ru.creepermod.client.CreeperModClient"
-    ]
-  },
+  "entrypoints": { "client": ["ru.creeperoptimizer.client.CreeperOptimizerClient"] },
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "1.21.11",

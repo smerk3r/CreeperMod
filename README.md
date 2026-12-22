@@ -1,6 +1,6 @@
-# CreeperMOD
+# Creeper Optimizer
 
-Client-side Minecraft optimization project.
+Client-side performance controls for Minecraft Java Edition.
 
 ## Target
 - Minecraft Java Edition 1.21.11
@@ -8,26 +8,23 @@ Client-side Minecraft optimization project.
 - Java 21
 - Fabric API 0.141.7+1.21.11
 
+## Controls
+- **Right Shift** — open the Creeper Optimizer menu.
+- Every feature can be enabled or disabled separately.
+- Settings are stored in `.minecraft/config/creeper-optimizer.properties`.
+
+## Features in 0.1.0
+- **Reduced Particles** — switches Minecraft's particle setting to Minimal and restores the previous value when disabled.
+- **Entity Distance** — temporarily lowers entity distance scaling and restores the previous value when disabled.
+- **Dynamic FPS** — restores the user's FPS limit while focused and limits Minecraft to 30 FPS while unfocused.
+
+The mod changes existing Minecraft options and remembers their previous values so they can be restored. Performance gains depend on hardware, world, settings and other installed mods; no fixed FPS increase is guaranteed.
+
 ## Build
 Use Java 21 and Gradle 9.2.1 or newer:
 
 ```bash
-gradle build
+gradle build --no-daemon
 ```
 
-The mod JAR is created in `build/libs/`.
-
-## Current build (0.1.0)
-- Open the menu with **0**.
-- Russian GUI with Functions, Settings and Assistant sections.
-- Settings are stored in `.minecraft/config/creepermod.properties`.
-- The UI labels unfinished rendering/cache modules as in development. They are not falsely presented as active optimizations yet.
-
-## Roadmap
-- Profile entity visibility and add conservative occlusion culling.
-- Add a piston/block-entity cache with correct invalidation.
-- Add optional adaptive fog and render-distance controls.
-- Add contextual creeper hints.
-- Test optional Sodium and VulkanMod compatibility separately.
-
-No FPS increase is guaranteed; results depend on the machine, world and mod list.
+The installable mod JAR is created in `build/libs/`.

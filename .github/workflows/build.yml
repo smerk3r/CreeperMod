@@ -1,4 +1,4 @@
-name: Build and Release CreeperMOD
+name: Build Creeper Optimizer
 
 on:
   push:
@@ -42,7 +42,7 @@ jobs:
       - name: Upload JAR artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CreeperMOD-${{ github.ref_name }}
+          name: Creeper-Optimizer-${{ github.ref_name }}
           path: release/*.jar
           if-no-files-found: error
       - name: Publish GitHub Release
@@ -50,7 +50,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: CreeperMOD ${{ github.ref_name }}
+          name: Creeper Optimizer ${{ github.ref_name }}
           draft: false
           prerelease: false
           generate_release_notes: true
