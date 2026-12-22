@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "creepermod",
+  "version": "${version}",
+  "name": "CreeperMOD",
+  "description": "Lightweight client-side optimization controls and a helpful creeper assistant.",
+  "authors": ["smerk3r"],
+  "contact": {
+    "sources": "https://github.com/smerk3r/CreeperMod"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "ru.creepermod.client.CreeperModClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": ">=0.141.0"
+  }
+}
