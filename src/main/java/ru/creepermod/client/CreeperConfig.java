@@ -12,8 +12,10 @@ public final class CreeperConfig {
             .resolve("creepermod.properties");
 
     public static boolean assistantEnabled = true;
-    public static boolean showExperimental = true;
     public static boolean reducedParticles = false;
+    public static boolean movingBlockCacheEnabled = false;
+    public static boolean mobVisibilityEnabled = false;
+    public static boolean adaptiveFogEnabled = false;
 
     private CreeperConfig() {}
 
@@ -26,8 +28,10 @@ public final class CreeperConfig {
                 }
             }
             assistantEnabled = Boolean.parseBoolean(p.getProperty("assistant", "true"));
-            showExperimental = Boolean.parseBoolean(p.getProperty("experimental", "true"));
             reducedParticles = Boolean.parseBoolean(p.getProperty("reducedParticles", "false"));
+            movingBlockCacheEnabled = Boolean.parseBoolean(p.getProperty("movingBlockCache", "false"));
+            mobVisibilityEnabled = Boolean.parseBoolean(p.getProperty("mobVisibility", "false"));
+            adaptiveFogEnabled = Boolean.parseBoolean(p.getProperty("adaptiveFog", "false"));
         } catch (IOException e) {
             System.err.println("[CreeperMOD] Could not load config: " + e.getMessage());
         }
@@ -36,8 +40,10 @@ public final class CreeperConfig {
     public static void save() {
         Properties p = new Properties();
         p.setProperty("assistant", Boolean.toString(assistantEnabled));
-        p.setProperty("experimental", Boolean.toString(showExperimental));
         p.setProperty("reducedParticles", Boolean.toString(reducedParticles));
+        p.setProperty("movingBlockCache", Boolean.toString(movingBlockCacheEnabled));
+        p.setProperty("mobVisibility", Boolean.toString(mobVisibilityEnabled));
+        p.setProperty("adaptiveFog", Boolean.toString(adaptiveFogEnabled));
         try {
             Files.createDirectories(FILE.getParent());
             try (var out = Files.newOutputStream(FILE)) {
