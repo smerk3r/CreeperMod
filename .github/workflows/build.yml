@@ -28,11 +28,22 @@ jobs:
           gradle-version: '9.2.1'
       - name: Build mod
         run: gradle build --no-daemon
+      - name: Prepare single installable JAR
+        shell: bash
+        run: |
+          mapfile -t jars < <(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar')
+          if [ "${#jars[@]}" -ne 1 ]; then
+            echo "Expected exactly one installable mod JAR, found ${#jars[@]}"
+            printf '%s\n' "${jars[@]}"
+            exit 1
+          fi
+          mkdir -p release
+          cp "${jars[0]}" release/
       - name: Upload JAR artifact
         uses: actions/upload-artifact@v4
         with:
           name: CreeperMOD-${{ github.ref_name }}
-          path: build/libs/*.jar
+          path: release/*.jar
           if-no-files-found: error
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
@@ -43,4 +54,4 @@ jobs:
           draft: false
           prerelease: false
           generate_release_notes: true
-          files: build/libs/*.jar
+          files: release/*.jar
