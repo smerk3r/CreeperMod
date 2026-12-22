@@ -16,7 +16,7 @@ public final class CreeperModScreen extends Screen {
     protected void init() {
         clearChildren();
         int center = width / 2;
-        int top = Math.max(54, height / 2 - 72);
+        int top = Math.max(80, height / 2 - 56);
         if ("home".equals(page)) {
             addDrawableChild(button("Функции", center - 105, top, () -> page = "functions"));
             addDrawableChild(button("Настройки", center - 105, top + 28, () -> page = "settings"));
