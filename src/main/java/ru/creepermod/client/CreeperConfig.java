@@ -1,13 +1,15 @@
 package ru.creepermod.client;
 
+import net.fabricmc.loader.api.FabricLoader;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
 public final class CreeperConfig {
-    private static final Path FILE = CreeperModClient.client().runDirectory.toPath()
-            .resolve("config").resolve("creepermod.properties");
+    private static final Path FILE = FabricLoader.getInstance().getConfigDir()
+            .resolve("creepermod.properties");
 
     public static boolean assistantEnabled = true;
     public static boolean showExperimental = true;
